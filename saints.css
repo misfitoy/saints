@@ -1,0 +1,401 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    /* Prevents unwanted horizontal scrolling on mobile */
+}
+
+/* --- HERO SECTION / NAVIGATION --- */
+.hero-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    /* Centers the navigation links on all screens */
+    gap: 40px;
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.hero-section a {
+    text-decoration: none;
+    color: black;
+    font-size: larger;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.hero-section a:hover {
+    color: #8A2BE2;
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+
+}
+
+/* --- MAIN HERO AREA --- */
+.main1 {
+    display: flex;
+    flex-direction: column;
+    /* Stacks title, subheading, and button vertically */
+    justify-content: center;
+    /* Centers everything perfectly from top to bottom */
+    align-items: center;
+    /* Centers everything perfectly from left to right */
+    text-align: center;
+    /* Makes sure all inner text lines up in the center */
+
+    min-height: 60vh;
+    /* Forces the section to take up 60% of the screen height */
+    margin-top: 30px;
+
+    padding: 40px 20px;
+    /* Increased padding slightly for mobile space */
+    background-image: url('Gemini_Generated_Image_ (1).png');
+    background-position: center;
+    background-size: cover;
+    backdrop-filter: blur(12px);
+}
+
+.main1 h2 {
+    font-size: 3rem;
+    color: aliceblue;
+    /* Makes the headline large and dominant */
+    margin-bottom: 15px;
+    /* Pushes the subheading down slightly */
+    letter-spacing: 2px;
+    animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+}
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+        /* Starts 30px lower down */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        /* Moves up to its perfect original position */
+    }
+}
+
+.main1 p {
+    font-size: 1.2rem;
+    color: #a0a0a5;
+    /* Dimmed gray so it doesn't fight the main title */
+    max-width: 600px;
+    /* Limits text width so it doesn't stretch too wide */
+    margin-bottom: 40px;
+    /* Creates a generous, clean gap right before the button */
+    line-height: 1.6;
+    animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+    animation-delay: 0.3s;
+}
+
+/* --- SERVICES SECTION --- */
+.services-section {
+    background-color: #0B0A0F;
+    /* Matching your dark void theme */
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section-title {
+    color: #ffffff;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+/* THE GRID SYSTEM */
+.services-grid {
+    display: grid;
+    /* This automatically makes 3 columns on laptop, but drops to 1 column on phone */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    /* Spacing between the cards */
+    max-width: 1100px;
+    margin: 0 auto;
+    /* Centers the whole grid block */
+}
+
+/* THE DARK PREMIUM CARDS */
+.service-card {
+    background-color: #12101A;
+    /* Slightly lighter purple-tinted dark gray */
+    border: 1px solid rgba(138, 43, 226, 0.15);
+    /* Subtly glowing neon purple border */
+    padding: 30px;
+    border-radius: 8px;
+    text-align: left;
+    /* Aligns text cleanly inside the card */
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes cardEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.service-card,
+.team-card {
+    /* Add this to your existing card styles */
+    animation: cardEntry 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+}
+
+.service-card p {
+    color: #a0a0a5;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+}
+
+
+
+/* THE HOVER EFFECT */
+.service-card:hover {
+    transform: translateY(-5px);
+    /* Smooth lifting animation */
+    border-color: #8A2BE2;
+    /* Border lights up bright purple */
+    box-shadow: 0 5px 20px rgba(138, 43, 226, 0.2);
+    /* Soft purple neon glow */
+}
+
+/* Update your existing hover blocks to look like this: */
+.service-card:hover,
+.team-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    /* Slides up 10px and grows slightly */
+    border-color: #8A2BE2;
+    box-shadow: 0 10px 30px rgba(138, 43, 226, 0.25);
+    /* Deep neon glow */
+}
+
+/* --- TEAM CONTAINER --- */
+.team-section {
+    background-color: #0B0A0F;
+    /* Matching the dark void background */
+    padding: 80px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    /* Subtle separation line */
+}
+
+.section-subtitle {
+    color: #a0a0a5;
+    margin-top: -30px;
+    margin-bottom: 50px;
+    font-size: 1rem;
+}
+
+/* THE TEAM GRID Layout */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* INDIVIDUAL AGENT CARDS */
+.team-card {
+    background: linear-gradient(145deg, #12101A, #0E0C15);
+    /* Sleek angle gradient */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* AVATAR PLACEHOLDER */
+.avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    background-color: #1A1625;
+    border: 2px solid #8A2BE2;
+    /* Glowing purple ring */
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    /* Makes it a perfect circle */
+    margin: 0 auto 20px auto;
+    /* Centers the circle */
+    letter-spacing: 1px;
+}
+
+.team-card h3 {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+}
+
+/* THE SPECIALIST ROLE TAG */
+.role-tag {
+    display: inline-block;
+    color: #8A2BE2;
+    /* Neon Purple text */
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    background-color: rgba(138, 43, 226, 0.1);
+    /* Soft purple tint background */
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.team-card p {
+    color: #a0a0a5;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+}
+
+/* PROFILE HOVER EFFECT */
+.team-card:hover {
+    border-color: rgba(138, 43, 226, 0.4);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px);
+}
+
+/* --- TERMINAL FOOTER BAR --- */
+.terminal-footer {
+    background-color: #06050A;
+    /* Deepest black-purple for the absolute bottom */
+    border-top: 1px solid rgba(138, 43, 226, 0.1);
+    /* Thin glowing purple seam line */
+    padding: 30px 20px;
+    color: #a0a0a5;
+    font-size: 0.85rem;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    /* Spreads components out evenly left-to-right */
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    /* Keeps it perfectly responsive on phone screens */
+    gap: 20px;
+}
+
+.copyright {
+    letter-spacing: 0.5px;
+}
+
+/* INTERACTIVE NAV LINKS */
+.footer-links a {
+    color: #a0a0a5;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #8A2BE2;
+    /* Swaps link text color to bright purple on hover */
+}
+
+/* TECH SYSTEM STATUS INDICATOR */
+.system-status {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 255, 128, 0.05);
+    /* Soft matrix green highlight */
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 128, 0.15);
+}
+
+/* Green Status Pulse Animation */
+.status-pulse {
+    width: 6px;
+    height: 6px;
+    background-color: #00FF80;
+    /* Electric matrix green */
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px #00FF80;
+}
+
+.status-text {
+    color: #00FF80;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* --- THE MEDIA QUERY OVERRIDE FOR MOBILE PHONES --- */
+@media (max-width: 768px) {
+    .hero-section {
+        gap: 20px;
+        /* Makes nav links sit closer on narrow phone screens */
+        margin-top: 20px;
+    }
+
+    .main1 h2 {
+        font-size: 2rem;
+        animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        opacity: 0;
+        animation-delay: 0.4s;
+        /* Scales the large text down so it fits perfectly on screens */
+    }
+
+    .main1 p {
+        font-size: 1rem;
+        animation: slideIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        opacity: 0;
+        animation-delay: 0.4s;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        /* Stacks components on top of each other on mobile devices */
+        text-align: center;
+    }
+
+    .footer-links a {
+        display: inline-block;
+        /* Changed to inline-block so links stay clean but spaced out */
+        margin: 5px 10px;
+    }
+}
